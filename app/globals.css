@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* === 방송 부조정실 팔레트 === */
+  --color-ink: #0B0D10;
+  --color-panel: #14181F;
+  --color-panel-hover: #1c2230;
+  --color-tally: #FF2D2D;
+  --color-tally-dim: #7A1515;
+  --color-amber: #FFB000;
+  --color-phosphor: #F2F4F7;
+  --color-mute: #79828F;
+  --color-border: #232830;
+
+  /* === 폰트 === */
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+/* =====================
+   기본 설정
+   ===================== */
+html {
+  scroll-behavior: smooth;
+  background-color: #0B0D10;
+}
+
+body {
+  background-color: #0B0D10;
+  color: #F2F4F7;
+  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =====================
+   타이포그래피
+   ===================== */
+.font-display {
+  font-family: var(--font-space-grotesk), "Pretendard Variable", system-ui, sans-serif;
+}
+
+/* =====================
+   탤리 라이트 애니메이션
+   ===================== */
+@keyframes tallyPowerOn {
+  0%   { opacity: 0; box-shadow: none; }
+  8%   { opacity: 0.7; box-shadow: 0 0 12px #FF2D2D50; }
+  12%  { opacity: 0.05; box-shadow: none; }
+  20%  { opacity: 0.9; box-shadow: 0 0 20px #FF2D2D60; }
+  24%  { opacity: 0.15; box-shadow: none; }
+  35%  { opacity: 1; box-shadow: 0 0 30px #FF2D2D80, 0 0 60px #FF2D2D30; }
+  100% { opacity: 1; box-shadow: 0 0 30px #FF2D2D80, 0 0 60px #FF2D2D30; }
+}
+
+@keyframes tallyPulse {
+  0%, 100% { box-shadow: 0 0 30px #FF2D2D80, 0 0 60px #FF2D2D30; }
+  50%       { box-shadow: 0 0 40px #FF2D2DAA, 0 0 80px #FF2D2D40; }
+}
+
+@keyframes blinkDot {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.1; }
+}
+
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(1); }
+  50%       { transform: scaleY(0.25); }
+}
+
+@keyframes scanLine {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* =====================
+   탤리 사인 상태
+   ===================== */
+.tally-sign-init {
+  opacity: 0;
+}
+
+.tally-sign-live {
+  animation: tallyPowerOn 1.8s ease-out forwards,
+             tallyPulse 3s ease-in-out 2s infinite;
+}
+
+.tally-sign-static {
+  opacity: 1;
+  box-shadow: 0 0 30px #FF2D2D80, 0 0 60px #FF2D2D30;
+}
+
+.blink-dot {
+  animation: blinkDot 1s step-end infinite;
+}
+
+/* =====================
+   모션 감소 설정
+   ===================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tally-sign-init,
+  .tally-sign-live {
+    animation: none;
+    opacity: 1;
+    box-shadow: 0 0 30px #FF2D2D80, 0 0 60px #FF2D2D30;
+  }
+  .blink-dot {
+    animation: none;
+    opacity: 1;
+  }
+  .wave-bar {
+    animation: none !important;
+  }
+  .fade-in-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =====================
+   스크롤바 스타일링
+   ===================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0D10;
+}
+::-webkit-scrollbar-thumb {
+  background: #232830;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF2D2D;
+}
+
+/* =====================
+   강아지 챗봇 애니메이션
+   ===================== */
+
+/* 꼬리 흔들기 */
+@keyframes tailWag {
+  from { transform: rotate(-28deg); }
+  to   { transform: rotate(28deg); }
+}
+
+/* 느긋한 좌우 흔들 + 통통 튀기 */
+@keyframes dogIdleBob {
+  0%   { transform: translateY(0px)  rotate(-2.5deg); }
+  50%  { transform: translateY(-7px) rotate(2.5deg); }
+  100% { transform: translateY(0px)  rotate(-2.5deg); }
+}
+
+/* 흥분 점프 */
+@keyframes dogExcitedJump {
+  0%   { transform: translateY(0)    scale(1)    rotate(0deg); }
+  20%  { transform: translateY(-16px) scale(1.06) rotate(-6deg); }
+  40%  { transform: translateY(-10px) scale(1.04) rotate(5deg); }
+  60%  { transform: translateY(-18px) scale(1.08) rotate(-4deg); }
+  80%  { transform: translateY(-6px)  scale(1.02) rotate(3deg); }
+  100% { transform: translateY(0)    scale(1)    rotate(0deg); }
+}
+
+/* 채팅 로딩 점 */
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1);   opacity: 0.35; }
+  50%       { transform: scale(1.5); opacity: 1; }
+}
+
+.dog-tail {
+  transform-origin: 73px 83px;
+  animation: tailWag 0.5s ease-in-out infinite alternate;
+}
+
+.dog-idle {
+  animation: dogIdleBob 2.2s ease-in-out infinite;
+}
+
+.dog-excited {
+  animation: dogExcitedJump 0.75s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dog-tail  { animation: none; }
+  .dog-idle  { animation: none; }
+  .dog-excited { animation: none; }
+}
+
+/* =====================
+   채널 카드 CSS 호버 (JS 이벤트 핸들러 대체)
+   ===================== */
+.channel-card {
+  background: #14181F;
+  border: 1px solid #232830;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.channel-card:hover {
+  background: #1c2230;
+  border-color: var(--accent-border, #232830);
+}
+
+/* =====================
+   포커스 링
+   ===================== */
+:focus-visible {
+  outline: 2px solid #FF2D2D;
+  outline-offset: 3px;
+}
