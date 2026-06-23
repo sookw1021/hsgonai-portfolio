@@ -8,6 +8,23 @@
 
 ---
 
+## 스크린샷
+
+<div align="center">
+
+**Hero — 방송기술 × AI**
+![Hero 섹션](./public/screenshots/hero.png)
+
+**About — 프로필 & Signal Monitor**
+![About 섹션](./public/screenshots/about.png)
+
+**AI Chatbot — HSG AI 어시스턴트**
+![챗봇](./public/screenshots/chatbot.png)
+
+</div>
+
+---
+
 ## 프로젝트 소개
 
 방송 엔지니어의 시각으로 생성 AI와 자동화 기술의 현장 적용 가능성을 탐구하는 **개인 포트폴리오 사이트**입니다.
